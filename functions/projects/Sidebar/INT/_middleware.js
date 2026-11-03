@@ -28,7 +28,7 @@
  * gate is written to honour it, not because the secret is shared.
  *
  * Note on CSS: the gate inlines its own styles. The page it protects loads
- * sidebar-style.css from /projects/Sidebar/, which sits OUTSIDE this gate, so
+ * the site's one stylesheet, /assets/ai.css, which sits OUTSIDE this gate, so
  * that file is not affected either way. The lock art is at /assets/lock.png,
  * also outside, so it always loads.
  */

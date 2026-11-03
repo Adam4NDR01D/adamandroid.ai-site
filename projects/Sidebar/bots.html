@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="bots">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,101 +7,9 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:#080808; --surface:#0f0f0f; --surface2:#151515;
-      --border:#1e1e1e; --border2:#2a2a2a;
-      --text:#e2e2e2; --dim:#555; --dim-mid:#777;
-      --red:#ff3b3b;    --red-bg:#ff3b3b10;    --red-border:#ff3b3b35;
-      --yellow:#ffd60a; --yellow-bg:#ffd60a0d; --yellow-border:#ffd60a35;
-      --green:#00e87a;  --green-bg:#00e87a0d;  --green-border:#00e87a35;
-      --orange:#FF9900; --orange-bg:#FF99000d; --orange-border:#FF990035;
-      --blue:#4a8fff;   --blue-bg:#4a8fff0d;   --blue-border:#4a8fff35;
-      --purple:#9b6dff; --purple-bg:#9b6dff0d; --purple-border:#9b6dff35;
-      --mono:'Space Mono',monospace; --sans:'Syne',sans-serif; --display:'Comfortaa',cursive;
-    }
-    *{box-sizing:border-box;margin:0;padding:0;}
-    body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;-webkit-font-smoothing:antialiased;}
-
-    /* Topbar */
-    .topbar{position:sticky;top:0;z-index:100;background:#080808ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
-    .topbar-inner{max-width:1200px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;}
-    .logo{font-family:var(--mono);font-size:12px;color:var(--orange);letter-spacing:.15em;text-transform:uppercase;}
-    .topbar-tags{display:flex;gap:8px;}
-    .tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--border2);color:var(--dim-mid);}
-    .tag.green{border-color:var(--green-border);color:var(--green);background:var(--green-bg);}
-    .tag.yellow{border-color:var(--yellow-border);color:var(--yellow);background:var(--yellow-bg);}
-
-    /* Page header */
-    .page-header{max-width:1200px;margin:0 auto;padding:32px 32px 28px;border-bottom:1px solid var(--border);}
-    .page-title{font-family:var(--display);font-size:26px;font-weight:700;color:var(--text);margin-bottom:5px;}
-    .page-sub{font-family:var(--mono);font-size:10px;color:var(--dim-mid);letter-spacing:.1em;text-transform:uppercase;}
-
-    /* Summary bar */
-    .summary-bar{max-width:1200px;margin:0 auto;padding:20px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-bottom:1px solid var(--border);}
-    .sum-stat{background:var(--surface);border:1px solid var(--border2);padding:14px 16px;}
-    .sum-val{font-family:var(--display);font-size:22px;font-weight:700;color:var(--text);margin-bottom:3px;}
-    .sum-val.green{color:var(--green);}
-    .sum-val.orange{color:var(--orange);}
-    .sum-val.yellow{color:var(--yellow);}
-    .sum-val.blue{color:var(--blue);}
-    .sum-label{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;}
-
-    /* Bot grid */
-    .bots{max-width:1200px;margin:0 auto;padding:32px 32px 80px;display:flex;flex-direction:column;gap:32px;}
-
-    /* Bot card */
-    .bot{border:1px solid var(--border2);background:var(--surface);}
-    .bot-header{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border);}
-    .bot-emoji{font-size:40px;line-height:1;filter:grayscale(0.1);}
-    .bot-id{font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:4px;}
-    .bot-name{font-family:var(--display);font-size:20px;font-weight:700;}
-    .bot-pain{font-family:var(--mono);font-size:10px;color:#999;margin-top:3px;}
-    .bot-priority{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
-    .priority-badge{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid;white-space:nowrap;}
-    .priority-badge.p1{color:var(--red);border-color:var(--red-border);background:var(--red-bg);}
-    .priority-badge.p2{color:var(--yellow);border-color:var(--yellow-border);background:var(--yellow-bg);}
-    .priority-badge.p3{color:var(--blue);border-color:var(--blue-border);background:var(--blue-bg);}
-    .deadline-badge{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--red-border);color:var(--red);}
-
-    /* Bot body - 4 columns */
-    .bot-body{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-top:1px solid var(--border);}
-    .bot-section{padding:18px 20px;border-right:1px solid var(--border);}
-    .bot-section:last-child{border-right:none;}
-    .sec-label{font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
-    .sec-content{font-family:var(--mono);font-size:10px;color:#999;line-height:1.75;}
-
-    /* Stack chips */
-    .stack-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
-    .chip{font-family:var(--mono);font-size:8px;letter-spacing:.06em;padding:3px 7px;border:1px solid var(--border2);color:var(--dim-mid);background:var(--surface2);}
-    .chip.primary{border-color:var(--orange-border);color:var(--orange);background:var(--orange-bg);}
-    .chip.api{border-color:var(--blue-border);color:var(--blue);background:var(--blue-bg);}
-    .chip.ai{border-color:var(--purple-border);color:var(--purple);background:var(--purple-bg);}
-    .chip.built{border-color:var(--green-border);color:var(--green);background:var(--green-bg);}
-
-    /* Hours / cost */
-    .hours-row{display:flex;align-items:baseline;gap:6px;margin-bottom:6px;}
-    .hours-val{font-family:var(--display);font-size:22px;font-weight:700;color:var(--orange);}
-    .hours-unit{font-family:var(--mono);font-size:9px;color:var(--dim);}
-    .cost-val{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text);margin-top:4px;}
-    .cost-label{font-family:var(--mono);font-size:8px;color:var(--dim);margin-top:2px;}
-
-    /* Value */
-    .value-val{font-family:var(--display);font-size:22px;font-weight:700;color:var(--green);margin-bottom:4px;}
-    .value-label{font-family:var(--mono);font-size:9px;color:var(--dim);margin-bottom:8px;}
-    .value-note{font-family:var(--mono);font-size:9px;color:#777;line-height:1.65;}
-
-    /* Support list */
-    .support-list{list-style:none;margin-top:2px;}
-    .support-list li{font-family:var(--mono);font-size:9px;color:#777;line-height:1.7;padding-left:10px;position:relative;}
-    .support-list li::before{content:'·';position:absolute;left:0;color:var(--dim);}
-
-    /* Divider */
-    .section-divider{font-family:var(--mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:12px;margin-bottom:24px;}
-    .section-divider::after{content:'';flex:1;height:1px;background:var(--border);}
-  </style>
+  <link rel="stylesheet" href="../../assets/ai.css">
 </head>
-<body>
+<body data-client="sidebar">
 
 <div class="topbar">
   <div class="topbar-inner">

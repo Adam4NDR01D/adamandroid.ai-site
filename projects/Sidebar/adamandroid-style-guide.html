@@ -1,111 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="style-guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>adamandroid.ai — Brand & Document Style Guide</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<style>
-  :root {
-    --orange: #FF6600;
-    --orange-warm: #FF9900;
-    --charcoal: #404040;
-    --grey-mid: #808080;
-    --grey-silver: #C0C0C0;
-    --midnight: #191970;
-    --pale-blue: #6594BC;
-    --sky: #87CEEB;
-    --skin: #C0906A;
-    --skin-shadow: #A06845;
-    --walnut: #4A3525;
-    --espresso: #1C1008;
-    --flesh: #CC9999;
-    --hazel: #6B7C48;
-    --yellow: #FFFF00;
-    --red: #FF0000;
-    --deep-red: #CC0000;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, sans-serif; font-size: 14px; color: #404040; background: #F8F8F6; line-height: 1.6; }
-  .page { max-width: 960px; margin: 0 auto; padding: 48px 32px; }
-
-  /* Header */
-  .brand-header { border-left: 6px solid var(--orange); padding: 24px 28px; background: #fff; margin-bottom: 40px; border-radius: 0 8px 8px 0; }
-  .brand-header h1 { font-size: 28px; color: var(--charcoal); font-weight: 700; letter-spacing: -0.5px; }
-  .brand-header .sub { font-size: 13px; color: var(--grey-mid); margin-top: 6px; }
-  .brand-header .sun { display: inline-block; width: 20px; height: 20px; background: var(--orange); border-radius: 50%; vertical-align: middle; margin-right: 8px; }
-
-  /* Sections */
-  .section { background: #fff; border-radius: 10px; border: 1px solid #E0E0E0; padding: 28px 32px; margin-bottom: 24px; }
-  .section-title { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--grey-mid); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #EFEFEF; }
-
-  /* Color grid */
-  .palette-group { margin-bottom: 24px; }
-  .palette-group-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--grey-silver); margin-bottom: 10px; }
-  .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
-  .swatch { border-radius: 8px; overflow: hidden; min-width: 100px; flex: 1; border: 1px solid rgba(0,0,0,.07); }
-  .swatch-color { height: 80px; width: 100%; }
-  .swatch-info { padding: 8px 10px; background: #FAFAFA; }
-  .swatch-hex { font-family: 'Courier New', monospace; font-size: 11px; font-weight: 700; color: var(--charcoal); }
-  .swatch-name { font-size: 10px; color: var(--grey-mid); margin-top: 2px; }
-  .swatch-role { font-size: 9px; color: #AAA; margin-top: 2px; line-height: 1.35; }
-  .badge { display: inline-block; font-size: 8px; padding: 1px 5px; border-radius: 3px; background: #FF660018; color: #CC4400; margin-top: 3px; }
-
-  /* Typography samples */
-  .type-row { display: flex; align-items: baseline; gap: 24px; padding: 12px 0; border-bottom: 1px solid #F0F0F0; }
-  .type-row:last-child { border-bottom: none; }
-  .type-label { font-size: 10px; color: var(--grey-mid); min-width: 140px; font-family: 'Courier New', monospace; }
-  .type-sample-h1 { font-size: 28px; font-weight: 700; color: var(--charcoal); }
-  .type-sample-h2 { font-size: 18px; font-weight: 700; color: var(--charcoal); }
-  .type-sample-h3 { font-size: 14px; font-weight: 700; color: var(--charcoal); }
-  .type-sample-body { font-size: 14px; font-weight: 400; color: var(--charcoal); }
-  .type-sample-caption { font-size: 11px; font-weight: 400; color: var(--grey-mid); }
-  .type-sample-code { font-family: 'Courier New', monospace; font-size: 12px; color: var(--charcoal); background: #F5F5F5; padding: 2px 6px; border-radius: 3px; }
-  .type-sample-orange { color: var(--orange); font-size: 28px; font-weight: 700; }
-
-  /* Callouts */
-  .callout-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .callout { flex: 1; min-width: 180px; border-radius: 6px; padding: 12px 14px; border: 1px solid rgba(0,0,0,.06); }
-  .callout-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
-  .callout-desc { font-size: 11px; line-height: 1.5; }
-
-  /* Usage hierarchy */
-  .hierarchy { display: flex; flex-direction: column; gap: 8px; }
-  .h-row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 6px; background: #FAFAFA; border: 1px solid #EFEFEF; }
-  .h-level { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #AAA; min-width: 64px; }
-  .h-dots { display: flex; gap: 6px; }
-  .dot { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0,0,0,.08); }
-  .h-desc { font-size: 11px; color: var(--grey-mid); margin-left: 8px; }
-
-  /* Logo section */
-  .logo-demo { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
-  .logo-mark { position: relative; width: 120px; height: 160px; }
-  .logo-head { width: 80px; height: 80px; border-radius: 50%; background: var(--skin); margin: 0 auto; position: relative; }
-  .logo-sun { width: 40px; height: 40px; border-radius: 50%; background: var(--orange); margin: 8px auto 0; box-shadow: 0 0 0 3px rgba(255,102,0,.2); }
-  .logo-label { font-size: 10px; color: var(--grey-mid); text-align: center; margin-top: 8px; }
-  .logo-rules { flex: 1; min-width: 200px; }
-  .logo-rule { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
-  .logo-rule-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); margin-top: 4px; flex-shrink: 0; }
-  .logo-rule-text { font-size: 12px; color: var(--charcoal); line-height: 1.5; }
-
-  /* Tone */
-  .tone-grid { display: flex; gap: 16px; flex-wrap: wrap; }
-  .tone-card { flex: 1; min-width: 140px; padding: 14px; border-radius: 8px; background: #FAFAFA; border: 1px solid #EFEFEF; }
-  .tone-word { font-size: 14px; font-weight: 700; color: var(--charcoal); margin-bottom: 4px; }
-  .tone-def { font-size: 11px; color: var(--grey-mid); line-height: 1.4; }
-
-  /* Footer */
-  .guide-footer { text-align: center; padding: 32px 0 0; border-top: 1px solid #E0E0E0; margin-top: 40px; }
-  .guide-footer .mark { width: 32px; height: 32px; background: var(--orange); border-radius: 50%; margin: 0 auto 10px; }
-  .guide-footer p { font-size: 11px; color: var(--grey-mid); }
-
-  @media print {
-    body { background: white; }
-    .section { break-inside: avoid; }
-  }
-</style>
+<link rel="stylesheet" href="../../assets/ai.css">
 </head>
-<body>
+<body data-client="sidebar">
 <div class="page">
 
   <div class="brand-header">

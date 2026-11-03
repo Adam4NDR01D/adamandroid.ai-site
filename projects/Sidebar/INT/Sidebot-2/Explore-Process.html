@@ -1,86 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="explore-process" data-kit="dash sidebar-dash">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sidebot-2 · Explore the Process</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../sidebar-style.css">
-  <style>
-    :root{ --ui: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-    .page-head { margin: 8px 0 20px; }
-    .page-head h1 { font-family: var(--display); font-size: 26px; font-weight: 700; color: var(--text); margin: 0 0 8px; letter-spacing: -0.01em; }
-    .page-head .page-sub { font-family: var(--ui); font-size: 12px; color: var(--dim-mid); line-height: 1.7; margin: 0; }
-    .page-head .page-sub .src { color: var(--orange); }
-
-    .goalbar { font-family: var(--ui); font-size: 12.5px; line-height: 1.6; color: var(--text);
-      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--orange);
-      border-radius: var(--radius); padding: 13px 16px; margin: 0 0 20px; }
-    .goalbar b { color: var(--orange); }
-
-    /* status key */
-    .skey { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
-    .skey .st-badge { cursor: default; }
-
-    /* status badges */
-    .st-badge { font-family: var(--ui); font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; padding: 2px 8px; border: 1px solid; border-radius: var(--radius-sm); white-space: nowrap; }
-    .st-badge.done    { color: var(--green);  border-color: var(--green-border);  background: var(--green-bg); }
-    .st-badge.ready   { color: var(--orange); border-color: var(--orange-border); background: var(--orange-bg); }
-    .st-badge.pending { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-bg); }
-    .st-badge.blocked { color: var(--red);    border-color: var(--red-border);    background: var(--red-bg); }
-    .st-badge.later   { color: var(--dim-mid);border-color: var(--border2);        background: var(--surface2); }
-
-    /* step drawers */
-    .steps { display: flex; flex-direction: column; gap: 8px; }
-    .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color 0.15s ease; }
-    .step:hover { border-color: var(--border2); }
-    .step[open] { border-color: var(--orange-border); background: var(--surface2); }
-    .step summary { list-style: none; cursor: pointer; padding: 15px 18px; display: flex; align-items: flex-start; gap: 14px;
-      font-family: var(--ui); font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.45; }
-    .step summary::-webkit-details-marker { display: none; }
-    .s-marker { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 26px; padding-top: 1px; }
-    .s-num { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--dim); line-height: 1; }
-    .step[open] .s-num { color: var(--orange); }
-    .s-caret { width: 16px; height: 16px; color: #FF6600; transition: transform 0.22s ease; display: block; }
-    .step[open] .s-caret { transform: rotate(180deg); }
-    .s-title { flex: 1; font-family: var(--display); font-weight: 700; letter-spacing: 0.005em; }
-    .s-badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; margin-top: 1px; }
-
-    .s-body { padding: 2px 20px 18px 58px; }
-    .rowline { display: grid; grid-template-columns: 96px 1fr; gap: 3px 14px; font-family: var(--ui); font-size: 12.5px; line-height: 1.6; margin-bottom: 9px; }
-    .rowline .k { color: var(--dim); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 10.5px; padding-top: 1px; }
-    .rowline .v { color: var(--dim-mid); }
-    .rowline .v b { color: var(--text); font-weight: 700; }
-    .rowline.artifact .v { color: var(--green); }
-    .rowline.blocked .k { color: var(--yellow); }
-    .rowline.blocked .v { color: var(--yellow); }
-    .rowline.owner .v { color: var(--text); }
-    @media (max-width: 640px) { .rowline { grid-template-columns: 1fr; gap: 1px; } .s-body { padding-left: 20px; } }
-
-    h2.sec { font-family: var(--ui); font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--dim);
-      margin: 30px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 7px; }
-
-    .lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 760px) { .lanes { grid-template-columns: 1fr; } }
-    .lane { border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 15px; background: var(--surface); }
-    .lane .lh { font-family: var(--display); font-size: 13px; font-weight: 700; margin-bottom: 5px; }
-    .lane.us .lh { color: var(--green); } .lane.jesse .lh { color: var(--orange); } .lane.g .lh { color: var(--yellow); }
-    .lane p { font-family: var(--ui); font-size: 11px; color: var(--dim-mid); line-height: 1.6; margin: 0; }
-
-    ul.plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    ul.plain li { font-family: var(--ui); font-size: 12.5px; line-height: 1.6; color: var(--dim-mid);
-      padding-left: 16px; position: relative; }
-    ul.plain li::before { content: '›'; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
-    ul.plain li b { color: var(--text); }
-    ul.plain li .ver { color: var(--green); font-size: 10px; letter-spacing: 0.06em; }
-    ul.plain.q li::before { content: counter(qc); counter-increment: qc; color: var(--orange); font-weight: 700; font-size: 11px; }
-    ul.plain.q { counter-reset: qc; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../assets/ai.css">
 </head>
-<body>
+<body data-client="sidebar">
 
 <svg width="0" height="0" style="position:absolute;overflow:hidden">
   <defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF9900"/><stop offset="100%" stop-color="#FF6600"/></linearGradient></defs>

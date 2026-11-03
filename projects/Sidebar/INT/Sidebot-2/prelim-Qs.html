@@ -1,147 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="prelim-qs" data-kit="dash sidebar-dash">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sidebot-2 · Preliminary Questions</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../sidebar-style.css">
-  <style>
-    /* ── Page-local: Q&A drawers ─────────────────────────── */
-    .page-head { margin: 8px 0 26px; }
-    .page-head h1 {
-      font-family: var(--display); font-size: 26px; font-weight: 700;
-      color: var(--text); margin: 0 0 8px; letter-spacing: -0.01em;
-    }
-    .page-head .page-sub {
-      font-family: var(--mono); font-size: 12px; color: var(--dim-mid);
-      line-height: 1.7; margin: 0;
-    }
-    .page-head .page-sub .src { color: var(--orange); }
-    .page-head .page-sub a { color: var(--orange); }
-
-    .q-count {
-      display: inline-block; font-family: var(--mono); font-size: 10px;
-      letter-spacing: 0.14em; color: var(--dim); border: 1px solid var(--border2);
-      border-radius: var(--radius-sm); padding: 3px 8px; margin-top: 12px;
-    }
-
-    .q-list { display: flex; flex-direction: column; gap: 8px; }
-
-    .q-item {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden;
-      transition: border-color 0.15s ease;
-    }
-    .q-item:hover { border-color: var(--border2); }
-    .q-item[open] { border-color: var(--orange-border); background: var(--surface2); }
-
-    .q-item summary {
-      list-style: none; cursor: pointer; padding: 15px 18px;
-      display: flex; align-items: flex-start; gap: 13px;
-      font-family: var(--sans); font-size: 14.5px; font-weight: 600;
-      color: var(--text); line-height: 1.5;
-    }
-    .q-item summary::-webkit-details-marker { display: none; }
-
-    .q-marker {
-      flex-shrink: 0; display: flex; flex-direction: column; align-items: center;
-      gap: 5px; min-width: 22px; padding-top: 2px;
-    }
-
-    .q-num {
-      font-family: var(--mono); font-size: 11px; font-weight: 700;
-      color: var(--dim); line-height: 1;
-    }
-    .q-item[open] .q-num { color: var(--orange); }
-
-    .q-text { flex: 1; }
-
-    .q-caret {
-      font-size: 10px; line-height: 1; color: #FF6600;
-      transition: transform 0.2s ease;
-    }
-    .q-item[open] .q-caret { transform: rotate(180deg); }
-
-    .q-body {
-      padding: 0 18px 16px 53px;
-      font-family: var(--mono); font-size: 12.5px; line-height: 1.75;
-      color: var(--dim-mid);
-    }
-    .q-body .q-src {
-      display: block; font-size: 9.5px; letter-spacing: 0.14em;
-      color: var(--dim); margin-bottom: 8px;
-    }
-    .q-body .q-src b { color: #FF6600; font-weight: 700; }
-    .q-body .said { color: var(--text); }
-    .q-pct {
-      font-family: var(--mono); font-weight: 700; color: var(--red);
-      white-space: nowrap;
-    }
-
-    /* sub-problems */
-    .q-sub { margin-left: 26px; border-left: 1px solid var(--border2); }
-    .q-sub summary { font-size: 13.5px; font-weight: 400; color: var(--dim-mid); padding: 12px 16px; }
-    .q-sub[open] summary { color: var(--text); }
-    .q-sub .q-num { font-size: 10px; }
-    .q-sub .q-body { padding-left: 49px; }
-    .q-group-label {
-      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.16em;
-      color: var(--dim); margin: 20px 0 6px 2px;
-    }
-    .q-group-label:first-of-type { margin-top: 0; }
-    @media (max-width: 700px) {
-      .q-sub { margin-left: 10px; }
-      .q-sub .q-body { padding-left: 14px; }
-    }
-
-    @media (max-width: 700px) {
-      .q-item summary { font-size: 13.5px; padding: 13px 14px; gap: 10px; }
-      .q-body { padding: 0 14px 14px 14px; }
-    }
-
-    /* ── Status: answered / parked / updated / new (2026-09-29) ── */
-    .q-st {
-      display: inline-block; font-family: var(--display); font-size: 11px; font-weight: 700;
-      letter-spacing: .06em; line-height: 1.3; padding: 2px 7px 1px; margin-right: 8px;
-      border-radius: var(--radius-sm); border: 1px solid var(--border2); color: var(--dim);
-      vertical-align: 1px; white-space: nowrap;
-    }
-    .q-st.parked { border-style: dashed; }
-    .q-st.upd { color: var(--yellow); border-color: color-mix(in srgb, var(--yellow) 40%, transparent); }
-    .q-st.new { color: var(--orange); border-color: var(--orange-border); }
-    .q-item.done { background: transparent; }
-    .q-item.done summary, .q-item.done .q-text, .q-item.done .q-pct { color: var(--dim); font-weight: 400; }
-    .q-item.done .q-caret { color: var(--dim); }
-    .q-item.done[open] { border-color: var(--border2); background: var(--surface); }
-    .q-ans, .q-ctx {
-      display: block; font-family: var(--sans); font-size: 13.5px; line-height: 1.6;
-      color: var(--text); margin-bottom: 10px;
-    }
-    .q-ans b, .q-ctx b { font-family: var(--display); font-weight: 700; margin-right: 6px; }
-    .q-ans b { color: var(--dim-mid); }
-    .q-ctx b { color: var(--yellow); }
-    .q-was { display: block; font-size: 11.5px; color: var(--dim); margin-bottom: 8px; }
-    .st-key { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-family: var(--mono); font-size: 11px; color: var(--dim-mid); }
-
-    /* ── Site footer (from AdamAndroid.ai root) ──────────── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 56px; margin-top: 48px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .footer-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .footer-name { font-size: 13px; font-weight: 600; color: var(--dim); font-family: var(--sans); }
-    .footer-name .ai { color: var(--orange); }
-    footer small { font-size: 12px; color: var(--dim); font-family: var(--sans); }
-    @media (max-width: 800px) {
-      footer { flex-direction: column; gap: 14px; padding: 28px 24px; text-align: center; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../assets/ai.css">
 </head>
-<body>
+<body data-client="sidebar">
 
 <!-- Shared SVG gradient -->
 <svg width="0" height="0" style="position:absolute;overflow:hidden">
