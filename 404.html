@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found &middot; AdamAndroid.ai</title>
+<meta name="robots" content="noindex">
+<!-- No-JavaScript fallback: the browser itself goes home after 10 seconds. -->
+<meta http-equiv="refresh" content="10;url=/">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--panel:#0f0f0f;--line:#1e1e1e;--txt:#e2e2e2;--dim:#8a8a8a;--acc:#FF9900;--acc2:#FF6600;
+  --display:'Comfortaa',Arial,sans-serif;--sub:Arial,'Helvetica Neue',sans-serif;--mono:'Space Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);color:var(--txt);font-family:var(--sub);padding:24px;text-align:center;-webkit-font-smoothing:antialiased}
+main{max-width:520px;width:100%;display:flex;flex-direction:column;align-items:center}
+.site{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--dim);margin:0 0 28px}
+.site b{color:var(--acc);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(64px,18vw,112px);line-height:1;margin:0;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.err{font-family:var(--display);font-size:18px;margin:12px 0 0;color:var(--txt)}
+p{color:var(--dim);font-size:15px;line-height:1.55;margin:14px 0 30px}
+/* the countdown clock: a ring that empties over 10 seconds, seconds in the middle */
+.clock{position:relative;width:120px;height:120px;margin:0 0 30px}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock .track{fill:none;stroke:var(--line);stroke-width:6}
+.clock .ring{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round;
+  stroke-dasharray:314.16;stroke-dashoffset:0;animation:drain 10s linear forwards}
+@keyframes drain{to{stroke-dashoffset:314.16}}
+.clock .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.clock .n b{font-family:var(--mono);font-size:34px;line-height:1;color:var(--acc)}
+.clock .n small{font-family:var(--sub);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+a.home{display:inline-block;color:var(--bg);background:var(--acc);border-radius:8px;padding:12px 22px;
+  text-decoration:none;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.04em}
+a.home:hover,a.home:focus-visible{background:var(--acc2);outline:none}
+@media (prefers-reduced-motion:reduce){.clock .ring{animation:none}}
+</style>
+</head><body>
+<main>
+  <div class="site">AdamAndroid<b>.ai</b></div>
+  <h1>404</h1>
+  <div class="err">Error: page not found</div>
+  <p>There's no page at this address. Taking you to the home page.</p>
+  <div class="clock" role="timer" aria-live="polite" aria-label="Going to the home page">
+    <svg viewBox="0 0 110 110" aria-hidden="true"><circle class="track" cx="55" cy="55" r="50"/><circle class="ring" cx="55" cy="55" r="50"/></svg>
+    <div class="n"><b id="s">10</b><small>seconds</small></div>
+  </div>
+  <a class="home" href="/">Go home now</a>
+</main>
+<script>
+(function(){
+  var end = Date.now() + 10000, el = document.getElementById('s');
+  function tick(){
+    var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    el.textContent = left;
+    if (left <= 0) { location.replace('/'); return; }
+    setTimeout(tick, 250);
+  }
+  tick();
+})();
+</script>
+</body></html>

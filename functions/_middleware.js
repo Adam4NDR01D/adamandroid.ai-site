@@ -33,6 +33,8 @@
  *     gate, because gating is by folder prefix, never by whether a file exists.
  */
 
+import { caseFix } from "./_case-fix.js";
+
 const enc = new TextEncoder();
 
 async function sha256(s) {
@@ -282,7 +284,7 @@ input[name="pw"]::-webkit-textfield-decoration-container{
   });
 }
 
-export async function onRequest(context) {
+async function accessGate(context) {
   const { request, env, next } = context;
   const path = new URL(request.url).pathname;
 
@@ -339,3 +341,11 @@ export async function onRequest(context) {
   // Locked. A made-up path under a protected scope gets this identical gate.
   return gate(label);
 }
+
+/**
+ * caseFix runs first: any capitalisation of a real address 301s to the real page
+ * (/hard-drives -> /Hard-Drives/), and a wrong-case locked folder is sent to its
+ * real name BEFORE the gate, so the gate always sees the real path.
+ * See functions/_case-fix.js and tools/build_case_map.py.
+ */
+export const onRequest = [caseFix, accessGate];
