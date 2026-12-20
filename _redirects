@@ -1,0 +1,4 @@
+# The Loadout moved to adamandroid.com (production gear belongs on .com), 2026-12-20.
+/Loadout    https://adamandroid.com/Loadout/  301
+/Loadout/   https://adamandroid.com/Loadout/  301
+/Loadout/*  https://adamandroid.com/Loadout/:splat  301
